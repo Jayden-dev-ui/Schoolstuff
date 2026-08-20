@@ -1,0 +1,81 @@
+package JavaRegex;
+
+import java.util.Scanner;
+import java.util.regex.*;
+
+public class javaRegex {
+
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+	
+	int choice = 0;
+	
+while(true) {
+	System.out.println("=====================================");
+	System.out.println("       JAVA REGEX ACTIVITY");
+	System.out.println("=====================================");
+	System.out.println("1. Validate Student Information");
+	System.out.println("2. Check Password Strength");
+	System.out.println("3. Analyze Text");
+	System.out.println("4. Exit");
+	System.out.println("=====================================");
+	System.out.print("Enter your choice: ");	
+	choice = sc.nextInt();
+	sc.nextLine();
+	
+	
+	switch(choice) {
+	
+	case 1:
+		validatestudentinformation(sc);
+		break;
+		
+	case 2:
+		checkpassStrength(sc);
+		break;
+	case 3:
+		analyzeText(sc);
+		break;
+		
+		
+	default:
+		System.out.println("\nInvalid choice. Please select 1-4.");
+	}
+	System.out.println();
+ }
+	}
+	 public static void validateStudentInformation (Scanner scanner) {
+		 
+		 System.out.println("\n ======== STUDENT INFORMATION ==========");
+		 
+		 System.out.println("Enter Full Name: ");
+		 String fullName = scanner.nextLine();
+		 
+		 System.out.println("Enter Email: ");
+		 String email = scanner.nextLine();
+		 
+		 System.out.println("Enter Phone: ");
+		 String phone = scanner.nextLine();
+		 
+		 System.out.println("Enter Student ID: ");
+		 String studentID = scanner.nextLine();
+		 
+		 Pattern namePattern = Pattern.compile("^[A-Za-z ]+$");
+		 Pattern  emailPattern = Pattern.compile("^[A-Za-z0-9._%+-]+@gmail\\.com$");
+		 Pattern phonePattern = Pattern.compile("^09\\d{9}$");
+		 Pattern studentPattern = Pattern.compile("^2026-\\d{5}$");
+		 
+		 Matcher nameMatcher = namePattern.matcher(fullName);
+		 Matcher emailMatcher = emailPattern.matcher(email);
+		 Matcher phoneMatcher = phonePattern.matcher(phone);
+		 Matcher studentMatcher = studentPattern.matcher(studentID);
+		 
+		 int score = 0;
+		 
+		 System.out.println("\n======= PASSWORD RESULT =========");
+		 
+		 if (lengthMatcher.find()) {
+			 System.out.println("Minimum 8 characters : PASSED");
+		 }
+	 }
+}
